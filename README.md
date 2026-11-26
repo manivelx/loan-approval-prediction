@@ -11,7 +11,7 @@ A beginner-friendly classification project: predict whether a loan application w
 | `no_of_dependents` | Number of dependents |
 | `education` | Graduate / Not Graduate |
 | `self_employed` | Yes / No |
-| bincome_annum` | Annual income |
+| `income_annum` | Annual income |
 | `loan_amount`, `loan_term` | Amount requested and term |
 | `cibil_score` | Credit score |
 | `residential_assets_value`, `commercial_assets_value`, `luxury_assets_value`, `bank_asset_value` | Asset values |
