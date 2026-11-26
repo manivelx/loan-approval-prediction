@@ -1,23 +1,25 @@
-import pandas as pd
+"""Loan approval prediction with Logistic Regression.
+
+Run from anywhere: the dataset is looked up next to this script.
+    python loan_prediction.py
+Add --no-plot to skip the chart window (for servers or CI).
+"""
+import sys
+from pathlib import Path
+
 import matplotlib.pyplot as plt
+import pandas as pd
+from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import accuracy_score, confusion_matrix, classification_report
-from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-df = pd.read_csv(r"C:\Users\Manivel R\Documents\GitHub\python-basics-practice\loan-approval-prediction\loan_data.csv")
-df.columns = df.columns.str.strip()
+DATA_PATH = Path(__file__).resolve().parent / "loan_data.csv"
 
-print("Dataset Preview:")
-print(df.head())
-
-df["loan_status"] = df["loan_status"].str.strip().str.capitalize()
-y = df["loan_status"].map({"Approved": 1, "Rejected": 0})
-
-X = df[[
+NUMERIC_FEATURES = [
     "no_of_dependents",
-    "education",
-    "self_employed",
     "income_annum",
     "loan_amount",
     "loan_term",
@@ -25,60 +27,81 @@ X = df[[
     "residential_assets_value",
     "commercial_assets_value",
     "luxury_assets_value",
-    "bank_asset_value"
-]]
+    "bank_asset_value",
+]
+CATEGORICAL_FEATURES = ["education", "self_employed"]
 
-X = pd.get_dummies(X, columns=["education", "self_employed"], drop_first=True)
 
-scaler = StandardScaler()
-X_scaled = scaler.fit_transform(X)
+def load_data(path=DATA_PATH):
+    """Read the CSV and strip the stray spaces around column names and text values."""
+    df = pd.read_csv(path)
+    df.columns = df.columns.str.strip()
+    for column in df.select_dtypes(include="object").columns:
+        df[column] = df[column].str.strip()
+    df["loan_status"] = df["loan_status"].str.capitalize()
+    return df
 
-X_train, X_test, y_train, y_test = train_test_split(
-    X_scaled, y, test_size=0.3, random_state=42
-)
 
-model = LogisticRegression(max_iter=1000)
-model.fit(X_train, y_train)
+def build_model():
+    """Scaling and encoding live inside the pipeline, so they are fitted on training data only."""
+    preprocess = ColumnTransformer(
+        [
+            ("numbers", StandardScaler(), NUMERIC_FEATURES),
+            ("categories", OneHotEncoder(drop="first", handle_unknown="ignore"), CATEGORICAL_FEATURES),
+        ]
+    )
+    return Pipeline([("preprocess", preprocess), ("classifier", LogisticRegression(max_iter=1000))])
 
-y_pred = model.predict(X_test)
 
-accuracy = accuracy_score(y_test, y_pred)
-print("\nModel Accuracy:", accuracy)
+def main(show_plot=True):
+    df = load_data()
+    print("Dataset preview:")
+    print(df.head())
 
-print("\nConfusion Matrix:")
-print(confusion_matrix(y_test, y_pred))
+    X = df[NUMERIC_FEATURES + CATEGORICAL_FEATURES]
+    y = df["loan_status"].map({"Approved": 1, "Rejected": 0})
 
-print("\nClassification Report:")
-print(classification_report(y_test, y_pred))
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=0.3, random_state=42, stratify=y
+    )
 
-new_applicant = pd.DataFrame(
-    [[2, "Graduate", "No", 9600000, 29900000, 12, 778, 2400000, 17600000, 22700000, 8000000]],
-    columns=[
-        "no_of_dependents",
-        "education",
-        "self_employed",
-        "income_annum",
-        "loan_amount",
-        "loan_term",
-        "cibil_score",
-        "residential_assets_value",
-        "commercial_assets_value",
-        "luxury_assets_value",
-        "bank_asset_value"
-    ]
-)
-new_applicant = pd.get_dummies(new_applicant, columns=["education", "self_employed"], drop_first=True)
-new_applicant = new_applicant.reindex(columns=X.columns, fill_value=0)
-new_applicant_scaled = scaler.transform(new_applicant)
-prediction = model.predict(new_applicant_scaled)
+    model = build_model().fit(X_train, y_train)
+    y_pred = model.predict(X_test)
 
-if prediction[0] == 1:
-    print("Loan Approved")
-else:
-    print("Loan Rejected")
+    print(f"\nModel accuracy: {accuracy_score(y_test, y_pred):.3f}")
+    print("\nConfusion matrix:")
+    print(confusion_matrix(y_test, y_pred))
+    print("\nClassification report:")
+    print(classification_report(y_test, y_pred))
 
-plt.scatter(df["cibil_score"], y, c=y, cmap="bwr")
-plt.xlabel("CIBIL Score")
-plt.ylabel("Loan Status (0 = Rejected, 1 = Approved)")
-plt.title("CIBIL Score vs Loan Approval")
-plt.show()
+    new_applicant = pd.DataFrame(
+        [
+            {
+                "no_of_dependents": 2,
+                "education": "Graduate",
+                "self_employed": "No",
+                "income_annum": 9600000,
+                "loan_amount": 29900000,
+                "loan_term": 12,
+                "cibil_score": 778,
+                "residential_assets_value": 2400000,
+                "commercial_assets_value": 17600000,
+                "luxury_assets_value": 22700000,
+                "bank_asset_value": 8000000,
+            }
+        ]
+    )
+    probability = model.predict_proba(new_applicant)[0, 1]
+    verdict = "Approved" if probability >= 0.5 else "Rejected"
+    print(f"Example applicant: {verdict} (approval probability {probability:.2f})")
+
+    if show_plot:
+        plt.scatter(df["cibil_score"], y, c=y, cmap="bwr", alpha=0.4)
+        plt.xlabel("CIBIL score")
+        plt.ylabel("Loan status (0 = Rejected, 1 = Approved)")
+        plt.title("CIBIL score vs loan approval")
+        plt.show()
+
+
+if __name__ == "__main__":
+    main(show_plot="--no-plot" not in sys.argv)
