@@ -17,7 +17,6 @@
 ---
 
 <h2 align="center">• dataset •</h2>
-<hr />
 
 `loan_data.csv` has one row per application. Columns:
 
@@ -35,7 +34,6 @@
 Data notes: text values and column names in the CSV have leading spaces, which the script strips. A few rows have a negative `residential_assets_value`, which looks like a data-entry issue and is left unchanged.
 
 <h2 align="center">• approach •</h2>
-<hr />
 
 1. Load the CSV and clean the spacing in names and text values.
 2. Split 70/30 into train and test sets (stratified, `random_state=42`).
@@ -46,7 +44,6 @@ Data notes: text values and column names in the CSV have leading spaces, which t
 Scaling and encoding sit inside the pipeline, so they are fitted on the training data only. The original version scaled the whole dataset before splitting, which lets test data leak into training.
 
 <h2 align="center">• run •</h2>
-<hr />
 
 ```bash
 pip install -r requirements.txt
@@ -57,7 +54,6 @@ python loan_prediction.py --no-plot  # text output only
 The script finds `loan_data.csv` next to itself, so it works from any folder. Accuracy and the other metrics print when you run it.
 
 <h2 align="center">• what i learned •</h2>
-<hr />
 
 - How a classification problem is set up from a raw CSV
 - Why preprocessing belongs inside a pipeline
@@ -65,7 +61,6 @@ The script finds `loan_data.csv` next to itself, so it works from any folder. Ac
 - Cleaning messy text data (stray spaces, odd values)
 
 <h2 align="center">• ideas to extend •</h2>
-<hr />
 
 - Compare with a decision tree or random forest
 - Check feature coefficients to see what drives approvals
