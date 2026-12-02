@@ -7,7 +7,7 @@ This project classifies loan applications as **Approved** or **Rejected** using 
 
 ## The data
 
-The model reads `loan_data.csv and predicts `loan_status` (Approved = 1, Rejected = 0).
+The model reads `loan_data.csv` and predicts `loan_status` (Approved = 1, Rejected = 0).
 
 | Feature family | Columns |
 |---|---|
