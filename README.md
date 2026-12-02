@@ -1,12 +1,13 @@
 <p align="center">
-  <img src="./readme-banner.svg" alt="Loan Approval Prediction — TABULAR DATA · PREPROCESSING · LOGISTIC REGRESSION" width="100%" />
+  <img src="./readme-banner.svg" alt="Loan Approval Prediction — TABULAR PREPROCESSING · LOGISTIC REGRESSION · CLASSIFICATION" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-171717?style=for-the-badge&labelColor=0F9D9A" alt="Python" />
-  <img src="https://img.shields.io/badge/Pandas-171717?style=for-the-badge&labelColor=0F9D9A" alt="Pandas" />
-  <img src="https://img.shields.io/badge/scikit-learn-171717?style=for-the-badge&labelColor=0F9D9A" alt="scikit-learn" />
-  <img src="https://img.shields.io/badge/Classification-171717?style=for-the-badge&labelColor=0F9D9A" alt="Classification" />
+  <img src="https://img.shields.io/badge/Logistic_Regression-0F9D9A?style=for-the-badge&labelColor=171717" alt="Logistic Regression" />
+  <img src="https://img.shields.io/badge/One-Hot_Encoding-34D399?style=for-the-badge&labelColor=171717" alt="One-Hot Encoding" />
+  <img src="https://img.shields.io/badge/Column_Pipeline-FBBF24?style=for-the-badge&labelColor=171717" alt="Column Pipeline" />
+  <img src="https://img.shields.io/badge/Stratified_Split-60A5FA?style=for-the-badge&labelColor=171717" alt="Stratified Split" />
+  <img src="https://img.shields.io/badge/CIBIL_Features-A78BFA?style=for-the-badge&labelColor=171717" alt="CIBIL Features" />
 </p>
 
 <p align="center">
