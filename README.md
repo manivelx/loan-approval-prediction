@@ -1,16 +1,23 @@
+<h1 align="center">Loan Approval Prediction</h1>
+
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:101010,100:351010&height=170&section=header&text=Loan%20Approval%20Prediction&fontSize=40&fontColor=ffffff&fontAlignY=42&desc=SUPERVISED%20LEARNING%20%C2%B7%20CLASSIFICATION&descAlignY=70&descSize=14" alt="Loan Approval Prediction — SUPERVISED LEARNING · CLASSIFICATION" width="100%" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2800&pause=900&color=E53935&center=true&vCenter=true&width=900&lines=PYTHON%20%20%C2%B7%20%20SCIKIT-LEARN%20%20%C2%B7%20%20PANDAS%20%20%C2%B7%20%20MACHINE-LEARNING" alt="python, scikit-learn, pandas, machine-learning" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/BUILT%20BY-MANIVELX-E53935?style=for-the-badge&labelColor=171717" alt="Built by manivelx" />
-  <a href="https://github.com/manivelx"><img src="https://img.shields.io/badge/GITHUB-%40manivelx-ffffff?style=for-the-badge&logo=github&logoColor=white&labelColor=171717" alt="GitHub profile" /></a>
-  <a href="https://manivelx.github.io"><img src="https://img.shields.io/badge/PORTFOLIO-VISIT-E53935?style=for-the-badge&labelColor=171717" alt="Portfolio" /></a>
+  <img src="https://img.shields.io/badge/PYTHON-171717?style=for-the-badge&labelColor=E53935" alt="python" />
+  <img src="https://img.shields.io/badge/SCIKIT-LEARN-171717?style=for-the-badge&labelColor=E53935" alt="scikit-learn" />
+  <img src="https://img.shields.io/badge/PANDAS-171717?style=for-the-badge&labelColor=E53935" alt="pandas" />
+  <img src="https://img.shields.io/badge/MACHINE-LEARNING-171717?style=for-the-badge&labelColor=E53935" alt="machine-learning" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/manivelx">GITHUB</a> · <a href="https://manivelx.github.io">PORTFOLIO</a>
 </p>
 
 ---
 
-A beginner-friendly classification project: predict whether a loan application will be **Approved** or **Rejected** from applicant and asset details, using Logistic Regression in scikit-learn.
+beginner-friendly classification project: predict whether a loan application will be **Approved** or **Rejected** from applicant and asset details, using Logistic Regression in scikit-learn.
 
 ## Dataset
 
