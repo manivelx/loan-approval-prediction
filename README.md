@@ -1,10 +1,13 @@
-<p align="center"><img src="./logo.svg" width="76" alt="Loan decision shield mark" /></p>
-
+<p align="center"><img src="./logo.svg" width="54" alt="Loan Approval, Explained symbol" /></p>
 <h1 align="center">Loan Approval, Explained</h1>
-<p align="center"><strong>A supervised-learning baseline with a leakage-aware preprocessing pipeline.</strong></p>
+<p align="center"><strong>A transparent classification baseline for tabular data.</strong></p>
+<p align="center">
+<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&labelColor=171717" alt="Python" />
+<img src="https://img.shields.io/badge/scikit-learn-F7931E?style=flat-square&labelColor=171717" alt="scikit-learn" />
+<img src="https://img.shields.io/badge/Logistic_Regression-159A87?style=flat-square&labelColor=171717" alt="Logistic Regression" />
+</p>
 
-This project classifies loan applications as **Approved** or **Rejected** using applicant, income, credit and asset information. It demonstrates how to prepare mixed tabular data, fit a baseline classifier and inspect its evaluation.
-
+A supervised-learning example that predicts a loan-status label from applicant, financial, credit and asset features. Numeric scaling and categorical encoding stay inside a scikit-learn Pipeline to avoid fitting preprocessing on the test split.
 ## The data
 
 The model reads `loan_data.csv` and predicts `loan_status` (Approved = 1, Rejected = 0).
