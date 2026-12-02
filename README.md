@@ -1,10 +1,10 @@
-<p align="center"><img src="./logo.svg" width="54" alt="Loan Approval, Explained symbol" /></p>
+<p align="center"><img src="./logo.svg" width="64" alt="Loan Approval, Explained symbol" /></p>
 <h1 align="center">Loan Approval, Explained</h1>
 <p align="center"><strong>A transparent classification baseline for tabular data.</strong></p>
 <p align="center">
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&labelColor=171717" alt="Python" />
-<img src="https://img.shields.io/badge/scikit-learn-F7931E?style=flat-square&labelColor=171717" alt="scikit-learn" />
-<img src="https://img.shields.io/badge/Logistic_Regression-159A87?style=flat-square&labelColor=171717" alt="Logistic Regression" />
+<img src="https://img.shields.io/badge/Python-3776AB?style=flat&labelColor=20232a" alt="Python" />
+<img src="https://img.shields.io/badge/scikit-learn-F7931E?style=flat&labelColor=20232a" alt="scikit-learn" />
+<img src="https://img.shields.io/badge/Logistic_Regression-159A87?style=flat&labelColor=20232a" alt="Logistic Regression" />
 </p>
 
 A supervised-learning example that predicts a loan-status label from applicant, financial, credit and asset features. Numeric scaling and categorical encoding stay inside a scikit-learn Pipeline to avoid fitting preprocessing on the test split.
