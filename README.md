@@ -3,7 +3,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Python-LANGUAGE-3776AB?style=for-the-badge&labelColor=20232a&logo=python&logoColor=white" alt="Python" />
   <img src="https://img.shields.io/badge/Pandas-DATA-150458?style=for-the-badge&labelColor=20232a&logo=pandas&logoColor=white" alt="Pandas" />
-  <img src="https://img.shields.io/badge/scikit-learn-MACHINE_LEARNING-F7931E?style=for-the-badge&labelColor=20232a&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
+  <img src="https://img.shields.io/badge/Scikit_Learn-MACHINE_LEARNING-F7931E?style=for-the-badge&labelColor=20232a&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
   <img src="https://img.shields.io/badge/Logistic_Regression-CLASSIFIER-159A87?style=for-the-badge&labelColor=20232a" alt="Logistic Regression" />
 </p>
 
