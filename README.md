@@ -17,7 +17,7 @@
 
 ---
 
-beginner-friendly classification project: predict whether a loan application will be **Approved** or **Rejected** from applicant and asset details, using Logistic Regression in scikit-learn.
+eginner-friendly classification project: predict whether a loan application will be **Approved** or **Rejected** from applicant and asset details, using Logistic Regression in scikit-learn.
 
 ## Dataset
 
