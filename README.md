@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./logo.svg" width="96" height="96" alt="Loan approval decision" />
+  <img src="./logo.svg" width="100%" alt="Loan Approval project banner" />
 </p>
 <h1 align="center">Loan Approval, Explained</h1>
 <p align="center"><strong>A transparent classification baseline for tabular data.</strong></p>
